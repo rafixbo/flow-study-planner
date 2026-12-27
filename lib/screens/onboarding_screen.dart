@@ -71,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 BoxShadow(color: const Color(0xFF818CF8).withOpacity(0.4), blurRadius: 30, spreadRadius: 2),
               ],
             ),
-            child: const Icon(Icons.study_filled, size: 56, color: Colors.white),
+            child: const Icon(Icons.school, size: 56, color: Colors.white),
           ),
           const SizedBox(height: 28),
           const Text('Flow', style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, letterSpacing: -1)),
@@ -311,48 +311,48 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (_level == 'HSC') {
       if (_stream == 'Commerce') {
         return [
-          const Subject(id: 'hsc_bangla', name: 'Bangla', level: 'HSC', stream: 'Commerce', color: '#ef4444', isCompulsory: true),
-          const Subject(id: 'hsc_english', name: 'English', level: 'HSC', stream: 'Commerce', color: '#3b82f6', isCompulsory: true),
-          const Subject(id: 'hsc_ict', name: 'ICT', level: 'HSC', stream: 'Commerce', color: '#64748b', isCompulsory: true),
-          const Subject(id: 'hsc_accounting', name: 'Accounting', level: 'HSC', stream: 'Commerce', color: '#a855f7', isCompulsory: true),
-          const Subject(id: 'hsc_finance', name: 'Finance', level: 'HSC', stream: 'Commerce', color: '#f97316', isCompulsory: true),
-          const Subject(id: 'hsc_business', name: 'Business Management', level: 'HSC', stream: 'Commerce', color: '#14b8a6', isCompulsory: true),
-          const Subject(id: 'hsc_economics', name: 'Economics', level: 'HSC', stream: 'Commerce', color: '#10b981', isCompulsory: true),
+          Subject(id: 'hsc_bangla', name: 'Bangla', level: 'HSC', stream: 'Commerce', color: '#ef4444', isCompulsory: true),
+          Subject(id: 'hsc_english', name: 'English', level: 'HSC', stream: 'Commerce', color: '#3b82f6', isCompulsory: true),
+          Subject(id: 'hsc_ict', name: 'ICT', level: 'HSC', stream: 'Commerce', color: '#64748b', isCompulsory: true),
+          Subject(id: 'hsc_accounting', name: 'Accounting', level: 'HSC', stream: 'Commerce', color: '#a855f7', isCompulsory: true),
+          Subject(id: 'hsc_finance', name: 'Finance', level: 'HSC', stream: 'Commerce', color: '#f97316', isCompulsory: true),
+          Subject(id: 'hsc_business', name: 'Business Management', level: 'HSC', stream: 'Commerce', color: '#14b8a6', isCompulsory: true),
+          Subject(id: 'hsc_economics', name: 'Economics', level: 'HSC', stream: 'Commerce', color: '#10b981', isCompulsory: true),
         ];
       } else if (_stream == 'Arts') {
         return [
-          const Subject(id: 'hsc_bangla', name: 'Bangla', level: 'HSC', stream: 'Arts', color: '#ef4444', isCompulsory: true),
-          const Subject(id: 'hsc_english', name: 'English', level: 'HSC', stream: 'Arts', color: '#3b82f6', isCompulsory: true),
-          const Subject(id: 'hsc_ict', name: 'ICT', level: 'HSC', stream: 'Arts', color: '#64748b', isCompulsory: true),
-          const Subject(id: 'hsc_history', name: 'History', level: 'HSC', stream: 'Arts', color: '#a855f7', isCompulsory: true),
-          const Subject(id: 'hsc_geography', name: 'Geography', level: 'HSC', stream: 'Arts', color: '#f97316', isCompulsory: true),
-          const Subject(id: 'hsc_civics', name: 'Civics', level: 'HSC', stream: 'Arts', color: '#14b8a6', isCompulsory: true),
-          const Subject(id: 'hsc_economics', name: 'Economics', level: 'HSC', stream: 'Arts', color: '#10b981', isCompulsory: true),
-          const Subject(id: 'hsc_socialwork', name: 'Social Work', level: 'HSC', stream: 'Arts', color: '#64748b', isCompulsory: true),
+          Subject(id: 'hsc_bangla', name: 'Bangla', level: 'HSC', stream: 'Arts', color: '#ef4444', isCompulsory: true),
+          Subject(id: 'hsc_english', name: 'English', level: 'HSC', stream: 'Arts', color: '#3b82f6', isCompulsory: true),
+          Subject(id: 'hsc_ict', name: 'ICT', level: 'HSC', stream: 'Arts', color: '#64748b', isCompulsory: true),
+          Subject(id: 'hsc_history', name: 'History', level: 'HSC', stream: 'Arts', color: '#a855f7', isCompulsory: true),
+          Subject(id: 'hsc_geography', name: 'Geography', level: 'HSC', stream: 'Arts', color: '#f97316', isCompulsory: true),
+          Subject(id: 'hsc_civics', name: 'Civics', level: 'HSC', stream: 'Arts', color: '#14b8a6', isCompulsory: true),
+          Subject(id: 'hsc_economics', name: 'Economics', level: 'HSC', stream: 'Arts', color: '#10b981', isCompulsory: true),
+          Subject(id: 'hsc_socialwork', name: 'Social Work', level: 'HSC', stream: 'Arts', color: '#64748b', isCompulsory: true),
         ];
       } else {
         return [
-          const Subject(id: 'hsc_bangla', name: 'Bangla', level: 'HSC', stream: 'Science', color: '#ef4444', isCompulsory: true),
-          const Subject(id: 'hsc_english', name: 'English', level: 'HSC', stream: 'Science', color: '#3b82f6', isCompulsory: true),
-          const Subject(id: 'hsc_ict', name: 'ICT', level: 'HSC', stream: 'Science', color: '#64748b', isCompulsory: true),
-          const Subject(id: 'hsc_physics', name: 'Physics', level: 'HSC', stream: 'Science', color: '#a855f7', isCompulsory: true),
-          const Subject(id: 'hsc_chemistry', name: 'Chemistry', level: 'HSC', stream: 'Science', color: '#f97316', isCompulsory: true),
-          const Subject(id: 'hsc_biology', name: 'Biology', level: 'HSC', stream: 'Science', color: '#14b8a6', isCompulsory: true),
-          const Subject(id: 'hsc_hmath', name: 'Higher Math', level: 'HSC', stream: 'Science', color: '#10b981', isCompulsory: true),
+          Subject(id: 'hsc_bangla', name: 'Bangla', level: 'HSC', stream: 'Science', color: '#ef4444', isCompulsory: true),
+          Subject(id: 'hsc_english', name: 'English', level: 'HSC', stream: 'Science', color: '#3b82f6', isCompulsory: true),
+          Subject(id: 'hsc_ict', name: 'ICT', level: 'HSC', stream: 'Science', color: '#64748b', isCompulsory: true),
+          Subject(id: 'hsc_physics', name: 'Physics', level: 'HSC', stream: 'Science', color: '#a855f7', isCompulsory: true),
+          Subject(id: 'hsc_chemistry', name: 'Chemistry', level: 'HSC', stream: 'Science', color: '#f97316', isCompulsory: true),
+          Subject(id: 'hsc_biology', name: 'Biology', level: 'HSC', stream: 'Science', color: '#14b8a6', isCompulsory: true),
+          Subject(id: 'hsc_hmath', name: 'Higher Math', level: 'HSC', stream: 'Science', color: '#10b981', isCompulsory: true),
         ];
       }
     }
     return [
-      const Subject(id: 'ssc_bangla1', name: 'Bangla 1st Paper', level: 'SSC', color: '#ef4444', isCompulsory: true),
-      const Subject(id: 'ssc_bangla2', name: 'Bangla 2nd Paper', level: 'SSC', color: '#ef4444', isCompulsory: true),
-      const Subject(id: 'ssc_english1', name: 'English 1st Paper', level: 'SSC', color: '#3b82f6', isCompulsory: true),
-      const Subject(id: 'ssc_english2', name: 'English 2nd Paper', level: 'SSC', color: '#3b82f6', isCompulsory: true),
-      const Subject(id: 'ssc_math', name: 'Mathematics', level: 'SSC', color: '#10b981', isCompulsory: true),
-      const Subject(id: 'ssc_science', name: 'Science', level: 'SSC', color: '#f59e0b', isCompulsory: true),
-      const Subject(id: 'ssc_bgs', name: 'Bangladesh & Global Studies', level: 'SSC', color: '#8b5cf6', isCompulsory: true),
-      const Subject(id: 'ssc_religion', name: 'Religion', level: 'SSC', color: '#14b8a6', isCompulsory: true),
-      const Subject(id: 'ssc_ict', name: 'ICT', level: 'SSC', color: '#64748b', isCompulsory: true),
-      const Subject(id: 'ssc_peh', name: 'Physical Education & Health', level: 'SSC', color: '#f97316', isCompulsory: true),
+      Subject(id: 'ssc_bangla1', name: 'Bangla 1st Paper', level: 'SSC', color: '#ef4444', isCompulsory: true),
+      Subject(id: 'ssc_bangla2', name: 'Bangla 2nd Paper', level: 'SSC', color: '#ef4444', isCompulsory: true),
+      Subject(id: 'ssc_english1', name: 'English 1st Paper', level: 'SSC', color: '#3b82f6', isCompulsory: true),
+      Subject(id: 'ssc_english2', name: 'English 2nd Paper', level: 'SSC', color: '#3b82f6', isCompulsory: true),
+      Subject(id: 'ssc_math', name: 'Mathematics', level: 'SSC', color: '#10b981', isCompulsory: true),
+      Subject(id: 'ssc_science', name: 'Science', level: 'SSC', color: '#f59e0b', isCompulsory: true),
+      Subject(id: 'ssc_bgs', name: 'Bangladesh & Global Studies', level: 'SSC', color: '#8b5cf6', isCompulsory: true),
+      Subject(id: 'ssc_religion', name: 'Religion', level: 'SSC', color: '#14b8a6', isCompulsory: true),
+      Subject(id: 'ssc_ict', name: 'ICT', level: 'SSC', color: '#64748b', isCompulsory: true),
+      Subject(id: 'ssc_peh', name: 'Physical Education & Health', level: 'SSC', color: '#f97316', isCompulsory: true),
     ];
   }
 
