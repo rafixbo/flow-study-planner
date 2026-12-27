@@ -60,7 +60,7 @@ ThemeData buildDarkTheme() {
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
     ),
-    dialogTheme: const DialogThemeData(
+    dialogTheme: const DialogTheme(
       backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24))),
@@ -137,7 +137,7 @@ ThemeData buildLightTheme() {
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
     ),
-    dialogTheme: const DialogThemeData(
+    dialogTheme: const DialogTheme(
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24))),

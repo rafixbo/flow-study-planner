@@ -171,7 +171,7 @@ class Curriculum {
         'ssc_science': [
           ['Scientific Attitude & Measurement', 'SI units, measuring instruments, significant figures.'],
           ['Motion: Speed & Velocity', 'Distance-displacement, speed, velocity, acceleration graphs.'],
-          ['Force & Newton's Laws', 'Inertia, F = ma, action-reaction, friction.'],
+          ['Force & Newton\'s Laws', 'Inertia, F = ma, action-reaction, friction.'],
           ['Work, Energy & Power', 'Work-energy theorem, potential & kinetic energy, power.'],
           ['Matter & Atomic Structure', 'Atoms, molecules, protons/neutrons/electrons, isotopes.'],
           ['Chemical Reactions & Equations', 'Balancing equations, types of reactions, symbol writing.'],
@@ -179,7 +179,7 @@ class Curriculum {
           ['Light & Reflection', 'Mirror formula, refraction, lenses, eye defects.'],
           ['Electricity', "Ohm's law, series-parallel circuits, electric power and safety."],
           ['Cell, Tissue & Living Organisms', 'Cell organelles, plant/animal tissues, classification basics.'],
-          ['Reproduction & Heredity', 'Photosynthesis, human reproduction, Mendel's laws basics.'],
+          ['Reproduction & Heredity', 'Photosynthesis, human reproduction, Mendel\'s laws basics.'],
           ['Ecosystem & Environment', 'Food chain, biodiversity, pollution and climate.'],
         ],
         'ssc_bgs': [
@@ -276,7 +276,7 @@ class Curriculum {
           ['Biotechnology', 'Recombinant DNA, PCR, genetically modified organisms.'],
         ],
         'hsc_hmath': [
-          ['Matrices & Determinants', 'Matrix operations, inverse, Cramer's rule, determinants.'],
+          ['Matrices & Determinants', 'Matrix operations, inverse, Cramer\'s rule, determinants.'],
           ['Vectors', 'Vector algebra in 2D/3D, dot/cross, equations of lines/planes.'],
           ['Straight Lines', 'Slope, intercepts, distance, families of lines.'],
           ['Circles', 'Standard equation, tangent, chord, polar concepts.'],
