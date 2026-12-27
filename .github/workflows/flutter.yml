@@ -19,6 +19,14 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
+      - name: Setup Gradle wrapper jar
+        run: |
+          cd android/gradle/wrapper
+          curl -L -s -o gradle-dist.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
+          unzip -o -q gradle-dist.zip
+          cp gradle-8.2/lib/gradle/wrapper/gradle-wrapper.jar gradle/wrapper/
+          rm -rf gradle-8.2 gradle-dist.zip
+
       - name: Build APK
         run: flutter build apk --release
 

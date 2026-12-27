@@ -2,83 +2,33 @@
 
 # Gradle start up script for POSIX
 
-APP_NAME="Gradle"
 APP_BASE_NAME=`basename "$0"`
-
-# Add default JVM options here
-DEFAULT_JVM_OPTS=""
-
-# OS specific support
-cygwin=false
-msys=false
-darwin=false
-case "`uname`" in
-  CYGWIN* ) cygwin=true ;;
-  Darwin* ) darwin=true ;;
-  MINGW* ) msys=true ;;
-esac
-
-# Resolve links
-PRG="$0"
-while [ -h "$PRG" ] ; do
-    ls=`ls -ld "$PRG"`
-    link=`expr "$ls" : '.*-> \(.*\)$'`
-    if expr "$link" : '/.*' > /dev/null; then
-        PRG="$link"
-    else
-        PRG=`dirname "$PRG"`/"$link"
-    fi
-done
-SAVED="`pwd`"
 cd "`dirname \"$PRG\"`/" >/dev/null 2>&1 || exit 1
 APP_HOME="`pwd -P`"
-cd "$SAVED" >/dev/null 2>&1 || exit 1
 
 CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 
 # Determine Java command
 if [ -n "$JAVA_HOME" ] ; then
-    if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
-        JAVACMD="$JAVA_HOME/jre/sh/java"
-    else
-        JAVACMD="$JAVA_HOME/bin/java"
-    fi
+    JAVACMD="$JAVA_HOME/bin/java"
 else
     JAVACMD="java"
 fi
 
-if [ ! -x "$JAVACMD" ] ; then
-    echo "ERROR: Java is not installed."
-    exit 1
-fi
-
 # If jar doesn't exist, download Gradle distribution
 if [ ! -f "$CLASSPATH" ]; then
-    echo "Downloading Gradle distribution..."
     DIST_URL=$(grep 'distributionUrl' "$APP_HOME/gradle/wrapper/gradle-wrapper.properties" | sed 's/.*=//')
-    DIST_ZIP="$APP_HOME/gradle/wrapper/gradle-distribution.zip"
-    curl -L -o "$DIST_ZIP" "$DIST_URL" 2>/dev/null || {
-        echo "ERROR: Failed to download Gradle distribution."
-        exit 1
-    }
-    unzip -o -q "$DIST_ZIP" -d "$APP_HOME/gradle/wrapper/" 2>/dev/null || {
-        echo "ERROR: Failed to extract Gradle distribution."
-        exit 1
-    }
+    DIST_ZIP="$APP_HOME/gradle/wrapper/gradle-dist.zip"
+    curl -L -s -o "$DIST_ZIP" "$DIST_URL"
+    unzip -o -q "$DIST_ZIP" -d "$APP_HOME/gradle/wrapper/"
     rm -f "$DIST_ZIP"
-    # Move extracted contents
     DIST_DIR=$(ls -d "$APP_HOME"/gradle/wrapper/gradle-* 2>/dev/null | head -1)
     if [ -n "$DIST_DIR" ]; then
-        cp "$DIST_DIR"/gradle/wrapper/gradle-wrapper.jar "$CLASSPATH" 2>/dev/null
+        cp "$DIST_DIR"/lib/gradle/wrapper/gradle-wrapper.jar "$CLASSPATH"
     fi
 fi
 
-if [ ! -f "$CLASSPATH" ]; then
-    echo "ERROR: gradle-wrapper.jar not found."
-    exit 1
-fi
-
-exec "$JAVACMD" "$@" \
+exec "$JAVACMD" \
   -Dorg.gradle.appname="$APP_BASE_NAME" \
   -classpath "$CLASSPATH" \
   org.gradle.wrapper.GradleWrapperMain \
