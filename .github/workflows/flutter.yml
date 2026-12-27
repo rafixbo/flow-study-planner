@@ -24,7 +24,20 @@ jobs:
           cd android/gradle/wrapper
           curl -L -s -o gradle-dist.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
           unzip -o -q gradle-dist.zip
-          cp gradle-8.2/lib/gradle/wrapper/gradle-wrapper.jar gradle/wrapper/
+          echo "=== ZIP CONTENTS ==="
+          unzip -l gradle-dist.zip | grep wrapper.jar || true
+          echo "=== FINDING DIR ==="
+          ls -d gradle-* 2>/dev/null || true
+          DIST_DIR=$(ls -d gradle-* 2>/dev/null | head -1)
+          if [ -n "$DIST_DIR" ]; then
+            echo "Found: $DIST_DIR"
+            find "$DIST_DIR" -name "gradle-wrapper.jar" 2>/dev/null || true
+            JAR_PATH=$(find "$DIST_DIR" -name "gradle-wrapper.jar" 2>/dev/null | head -1)
+            if [ -n "$JAR_PATH" ]; then
+              cp "$JAR_PATH" gradle/wrapper/
+              echo "Copied $JAR_PATH to gradle/wrapper/"
+            fi
+          fi
           rm -rf gradle-8.2 gradle-dist.zip
 
       - name: Build APK
