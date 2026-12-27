@@ -11,3 +11,4 @@ local.properties
 android/local.properties
 android/key.properties
 android/key.jks
+build_output/
