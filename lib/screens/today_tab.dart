@@ -671,7 +671,7 @@ class _TodayTabState extends State<TodayTab> {
                 } else if (v == 'edit') {
                   it.onEdit();
                 } else if (v == 'delete') {
-                  await it.onDelete();
+                  it.onDelete();
                   if (context.mounted) showAppSnack(context, 'Deleted');
                 }
               },
