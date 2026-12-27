@@ -47,7 +47,7 @@ class _ChaptersScreenState extends State<ChaptersScreen> {
                     ),
                     child: ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: Color(int.parse('0xFF${widget.subject.color}')).withOpacity(0.2),
+                        backgroundColor: Color(int.parse('0xFF${widget.subject!.color}')).withOpacity(0.2),
                         child: Text('${c.number}', style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white, fontSize: 16)),
                       ),
                       title: Text(c.name, style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.white)),
@@ -69,7 +69,7 @@ class _ChaptersScreenState extends State<ChaptersScreen> {
                         ],
                       ),
                       trailing: const Icon(Icons.menu_book_outlined, color: Color(0xFF6366F1)),
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => FormulaViewerScreen(chapter: c, subject: widget.subject))),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => FormulaViewerScreen(chapter: c, subject: widget.subject!))),
                     ),
                   ),
                 );
