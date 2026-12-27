@@ -202,7 +202,12 @@ class _RoutineBuilderScreenState extends State<RoutineBuilderScreen> {
                 underline: const SizedBox(),
                 dropdownColor: const Color(0xFF1E293B),
                 style: const TextStyle(color: Colors.white),
-                items: List.generate(24, (i) => DropdownMenuItem(value: i, child: Text('${i.toString().padLeft(2, '0')}')),
+                items: List.generate(24, (i) {
+                  return DropdownMenuItem(
+                    value: i,
+                    child: Text('${i.toString().padLeft(2, '0')}'),
+                  );
+                }).toList(),
                 onChanged: (v) => onChanged(v!, m),
               ),
             ),
@@ -213,8 +218,12 @@ class _RoutineBuilderScreenState extends State<RoutineBuilderScreen> {
                 underline: const SizedBox(),
                 dropdownColor: const Color(0xFF1E293B),
                 style: const TextStyle(color: Colors.white),
-                items: [0, 15, 30, 45].map((i) => DropdownMenuItem(value: i, child: Text('${i.toString().padLeft(2, '0')}')),
-                ).toList(),
+                items: [0, 15, 30, 45].map((i) {
+                  return DropdownMenuItem(
+                    value: i,
+                    child: Text('${i.toString().padLeft(2, '0')}'),
+                  );
+                }).toList(),
                 onChanged: (v) => onChanged(h, v!),
               ),
             ),

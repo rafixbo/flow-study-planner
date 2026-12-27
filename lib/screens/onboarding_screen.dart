@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/storage_service.dart';
 import '../models/student_profile.dart';
+import '../models/subject.dart';
 import 'home_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -58,7 +59,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               borderRadius: BorderRadius.circular(30),
               boxShadow: [BoxShadow(color: const Color(0xFF6366F1).withOpacity(0.4), blurRadius: 30, spreadRadius: 2)],
             ),
-            child: const Icon(Icons.study_filled, size: 56, color: Colors.white),
+            child: const Icon(Icons.school, size: 56, color: Colors.white),
           ),
           const SizedBox(height: 28),
           const Text('Flow', style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -1)),

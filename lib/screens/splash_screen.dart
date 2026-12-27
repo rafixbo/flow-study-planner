@@ -63,7 +63,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     BoxShadow(color: const Color(0xFF6366F1).withOpacity(0.5), blurRadius: 40, spreadRadius: 4),
                   ],
                 ),
-                child: const Icon(Icons.study_filled, size: 64, color: Colors.white),
+                child: const Icon(Icons.school, size: 64, color: Colors.white),
               ),
               const SizedBox(height: 28),
               const Text(
