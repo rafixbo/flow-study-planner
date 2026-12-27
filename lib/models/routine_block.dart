@@ -1,63 +1,83 @@
 class RoutineBlock {
   String id;
-  int dayOfWeek; // 1=Mon ... 7=Sun
-  int startHour;
-  int startMinute;
-  int endHour;
+  int dayOfWeek; // 1 = Monday .. 7 = Sunday (Dart weekday)
+  int startMinute; // minutes from midnight
   int endMinute;
   String title;
-  String type; // 'routine' or 'study'
+  String type; // 'routine' | 'study'
   String? subjectId;
   String? chapterId;
-  String icon;
-  String color;
-  bool isActive;
 
   RoutineBlock({
     required this.id,
     required this.dayOfWeek,
-    required this.startHour,
     required this.startMinute,
-    required this.endHour,
     required this.endMinute,
     required this.title,
     required this.type,
     this.subjectId,
     this.chapterId,
-    required this.icon,
-    required this.color,
-    this.isActive = true,
   });
 
-  Map<String, dynamic> toJson() => {
-    'id': id,
-    'dayOfWeek': dayOfWeek,
-    'startHour': startHour,
-    'startMinute': startMinute,
-    'endHour': endHour,
-    'endMinute': endMinute,
-    'title': title,
-    'type': type,
-    'subjectId': subjectId,
-    'chapterId': chapterId,
-    'icon': icon,
-    'color': color,
-    'isActive': isActive,
-  };
+  static String fmt(int m) {
+    final h = ((m ~/ 60) % 24).toString().padLeft(2, '0');
+    final mm = (m % 60).toString().padLeft(2, '0');
+    return '$h:$mm';
+  }
 
-  factory RoutineBlock.fromJson(Map<String, dynamic> j) => RoutineBlock(
-    id: j['id'],
-    dayOfWeek: j['dayOfWeek'] ?? 1,
-    startHour: j['startHour'] ?? 9,
-    startMinute: j['startMinute'] ?? 0,
-    endHour: j['endHour'] ?? 10,
-    endMinute: j['endMinute'] ?? 0,
-    title: j['title'],
-    type: j['type'] ?? 'routine',
-    subjectId: j['subjectId'],
-    chapterId: j['chapterId'],
-    icon: j['icon'] ?? 'access_alarm',
-    color: j['color'] ?? '#6366f1',
-    isActive: j['isActive'] ?? true,
-  );
+  String get rangeLabel => '${fmt(startMinute)} – ${fmt(endMinute)}';
+
+  RoutineBlock copyWith({
+    int? dayOfWeek,
+    int? startMinute,
+    int? endMinute,
+    String? title,
+    String? type,
+    String? subjectId,
+    String? chapterId,
+  }) {
+    return RoutineBlock(
+      id: id,
+      dayOfWeek: dayOfWeek ?? this.dayOfWeek,
+      startMinute: startMinute ?? this.startMinute,
+      endMinute: endMinute ?? this.endMinute,
+      title: title ?? this.title,
+      type: type ?? this.type,
+      subjectId: subjectId ?? this.subjectId,
+      chapterId: chapterId ?? this.chapterId,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'dayOfWeek': dayOfWeek,
+        'startMinute': startMinute,
+        'endMinute': endMinute,
+        'title': title,
+        'type': type,
+        'subjectId': subjectId,
+        'chapterId': chapterId,
+      };
+
+  factory RoutineBlock.fromJson(Map<String, dynamic> j) {
+    // Tolerate old v1 format (startHour/startMinute/endHour/endMinute).
+    int s = j['startMinute'] ?? 0;
+    int e = j['endMinute'] ?? (s + 60);
+    if (j['startHour'] != null) {
+      s = ((j['startHour'] ?? 9) as int) * 60 + ((j['startMinute'] ?? 0) as int);
+    }
+    if (j['endHour'] != null) {
+      e = ((j['endHour'] ?? 10) as int) * 60 + ((j['endMinute'] ?? 0) as int);
+    }
+    return RoutineBlock(
+      id: j['id'] ?? DateTime.now().microsecondsSinceEpoch.toString(),
+      dayOfWeek: j['dayOfWeek'] ?? 1,
+      startMinute: s,
+      endMinute: e,
+      title: j['title'] ?? 'Block',
+      type: j['type'] ?? 'routine',
+      subjectId: j['subjectId'],
+      chapterId: j['chapterId'],
+    );
+  }
 }

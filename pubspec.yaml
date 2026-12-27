@@ -1,7 +1,7 @@
 name: flow_study_planner
-description: SSC & HSC routine and study management with chapter formulas and backup.
+description: Flow — SSC & HSC routine and study planner with chapter formulas, exam countdown and backup.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -10,24 +10,16 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.6
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
   path_provider: ^2.1.1
   share_plus: ^7.2.1
   file_picker: ^6.1.1
   intl: ^0.18.1
   google_fonts: ^6.1.0
-  lottie: ^2.7.0
-  flutter_svg: ^2.0.9
-
-flutter:
-  uses-material-design: true
-  assets:
-    - assets/icon/app_icon.svg
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.0
-  hive_generator: ^2.0.1
-  build_runner: ^2.4.7
+
+flutter:
+  uses-material-design: true
