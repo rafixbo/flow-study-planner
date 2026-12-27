@@ -44,7 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     switch (_nav) {
       case 0: body = _todayView(); break;
       case 1: body = const SubjectsScreen(); break;
-      case 2: body = const ChaptersScreen(); break;
+      case 2: body = const ChaptersScreen(subject: null, allChapters: const []); break;
       case 3: body = const StatsScreen(); break;
       case 4: body = const SettingsScreen(); break;
       default: body = _todayView();
@@ -62,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
           : null,
       bottomNavigationBar: NavigationBar(
         selectedIndex: _nav,
-        onChanged: (i) => setState(() => _nav = i),
+        onDestinationSelected: (i) => setState(() => _nav = i),
         backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
         indicatorColor: const Color(0xFF6366F1).withOpacity(0.2),
         destinations: const [

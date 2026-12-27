@@ -6,9 +6,9 @@ import '../models/formula.dart';
 import 'formula_viewer_screen.dart';
 
 class ChaptersScreen extends StatefulWidget {
-  final Subject subject;
+  final Subject? subject;
   final List<Chapter> allChapters;
-  const ChaptersScreen({super.key, required this.subject, required this.allChapters});
+  const ChaptersScreen({super.key, this.subject, required this.allChapters});
 
   @override
   State<ChaptersScreen> createState() => _ChaptersScreenState();
@@ -17,17 +17,19 @@ class ChaptersScreen extends StatefulWidget {
 class _ChaptersScreenState extends State<ChaptersScreen> {
   @override
   Widget build(BuildContext context) {
-    final chapters = widget.allChapters.where((c) => c.subjectId == widget.subject.id).toList()
-      ..sort((a, b) => a.number.compareTo(b.number));
+    final chapters = widget.subject == null
+        ? <Chapter>[]
+        : widget.allChapters.where((c) => c.subjectId == widget.subject!.id).toList()
+          ..sort((a, b) => a.number.compareTo(b.number));
 
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       appBar: AppBar(
-        title: Text(widget.subject.name, style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white)),
+        title: Text(widget.subject?.name ?? 'Chapters', style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white)),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: chapters.isEmpty
+      body: widget.subject == null || chapters.isEmpty
           ? const Center(child: Text('No chapters yet.', style: TextStyle(color: Colors.white54)))
           : ListView.builder(
               padding: const EdgeInsets.all(16),
