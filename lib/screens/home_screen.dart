@@ -18,36 +18,20 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen> {
   int _nav = 0;
   late AppData _data;
   bool _loading = true;
-  bool _showBottomNav = true;
-  ScrollController? _scrollController;
 
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController();
-    _scrollController!.addListener(() {
-      if (_scrollController!.position.userScrollDirection == ScrollDirection.reverse) {
-        setState(() => _showBottomNav = false);
-      } else if (_scrollController!.position.userScrollDirection == ScrollDirection.forward) {
-        setState(() => _showBottomNav = true);
-      }
-    });
     _load();
   }
 
   Future<void> _load() async {
     _data = await StorageService().loadAll();
     setState(() => _loading = false);
-  }
-
-  @override
-  void dispose() {
-    _scrollController?.dispose();
-    super.dispose();
   }
 
   @override
@@ -70,22 +54,20 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               shape: const StadiumBorder(),
             )
           : null,
-      bottomNavigationBar: _showBottomNav
-          ? NavigationBar(
-              selectedIndex: _nav,
-              onDestinationSelected: (i) => setState(() => _nav = i),
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.9),
-              indicatorColor: const Color(0xFF818CF8).withOpacity(0.2),
-              elevation: 0,
-              destinations: const [
-                NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_filled, color: Color(0xFF818CF8)), label: 'Today'),
-                NavigationDestination(icon: Icon(Icons.book_outlined), selectedIcon: Icon(Icons.book, color: Color(0xFF818CF8)), label: 'Subjects'),
-                NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book, color: Color(0xFF818CF8)), label: 'Chapters'),
-                NavigationDestination(icon: Icon(Icons.bar_chart_outlined), selectedIcon: Icon(Icons.bar_chart, color: Color(0xFF818CF8)), label: 'Stats'),
-                NavigationDestination(icon: Icon(Icons.settings_outlined), selectedIcon: Icon(Icons.settings, color: Color(0xFF818CF8)), label: 'Settings'),
-              ],
-            )
-          : null,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _nav,
+        onDestinationSelected: (i) => setState(() => _nav = i),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.9),
+        indicatorColor: const Color(0xFF818CF8).withOpacity(0.2),
+        elevation: 0,
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_filled, color: Color(0xFF818CF8)), label: 'Today'),
+          NavigationDestination(icon: Icon(Icons.book_outlined), selectedIcon: Icon(Icons.book, color: Color(0xFF818CF8)), label: 'Subjects'),
+          NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book, color: Color(0xFF818CF8)), label: 'Chapters'),
+          NavigationDestination(icon: Icon(Icons.bar_chart_outlined), selectedIcon: Icon(Icons.bar_chart, color: Color(0xFF818CF8)), label: 'Stats'),
+          NavigationDestination(icon: Icon(Icons.settings_outlined), selectedIcon: Icon(Icons.settings, color: Color(0xFF818CF8)), label: 'Settings'),
+        ],
+      ),
     );
   }
 
@@ -107,7 +89,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     }).toList()..sort((a, b) => (a.startHour * 60 + a.startMinute).compareTo(b.startHour * 60 + b.startMinute));
 
     return CustomScrollView(
-      controller: _scrollController,
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
