@@ -19,16 +19,22 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Install Gradle
+      - name: Install Java 21 and Gradle 8.2
         run: |
           curl -s "https://get.sdkman.io" | bash
           source "$HOME/.sdkman/bin/sdkman-init.sh"
+          sdk install java 21.0.2-tem
           sdk install gradle 8.2
+          sdk use java 21.0.2-tem
+          sdk use gradle 8.2
+          echo "JAVA_HOME=$HOME/.sdkman/candidates/java/21.0.2-tem" >> $GITHUB_ENV
+          echo "GRADLE_HOME=$HOME/.sdkman/candidates/gradle/8.2" >> $GITHUB_ENV
 
       - name: Generate Gradle wrapper
         run: |
-          cd android
           source "$HOME/.sdkman/bin/sdkman-init.sh"
+          sdk use java 21.0.2-tem
+          cd android
           gradle wrapper --gradle-version 8.2
 
       - name: Build APK
