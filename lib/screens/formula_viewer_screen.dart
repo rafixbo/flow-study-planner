@@ -15,9 +15,7 @@ class FormulaViewerScreen extends StatefulWidget {
 class _FormulaViewerScreenState extends State<FormulaViewerScreen> {
   List<Formula> _formulas = const [];
 
-  // Default formula content per chapter (seed if none exist)
   List<Formula> _defaultFormulas() {
-    final color = widget.subject.color;
     return [
       Formula(
         id: 'fm_${widget.chapter.id}_1',
@@ -47,9 +45,9 @@ class _FormulaViewerScreenState extends State<FormulaViewerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('${widget.chapter.name} - Formulas', style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white)),
+        title: Text('${widget.chapter.name} - Formulas', style: const TextStyle(fontWeight: FontWeight.w800)),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
@@ -58,21 +56,21 @@ class _FormulaViewerScreenState extends State<FormulaViewerScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E293B),
+              color: Theme.of(context).cardColor,
               border: Border(bottom: BorderSide(color: Colors.white12)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.chapter.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Colors.white)),
+                Text(widget.chapter.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
-                Text(widget.subject.name, style: TextStyle(fontSize: 14, color: Colors.grey[500])),
+                Text(widget.subject.name, style: TextStyle(fontSize: 14, color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6))),
               ],
             ),
           ),
           Expanded(
             child: _formulas.isEmpty
-                ? const Center(child: Text('No formulas available.', style: TextStyle(color: Colors.white54)))
+                ? const Center(child: Text('No formulas available.'))
                 : ListView.builder(
                     padding: const EdgeInsets.all(16),
                     itemCount: _formulas.length,
@@ -82,7 +80,7 @@ class _FormulaViewerScreenState extends State<FormulaViewerScreen> {
                         padding: const EdgeInsets.only(bottom: 16),
                         child: Container(
                           decoration: BoxDecoration(
-                            color: const Color(0xFF1E293B),
+                            color: Theme.of(context).cardColor,
                             border: Border.all(color: Colors.white12),
                             borderRadius: BorderRadius.circular(18),
                           ),
@@ -91,8 +89,8 @@ class _FormulaViewerScreenState extends State<FormulaViewerScreen> {
                             children: [
                               ListTile(
                                 contentPadding: const EdgeInsets.all(16),
-                                title: Text(f.name, style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.white)),
-                                subtitle: Text(f.variables, style: const TextStyle(fontSize: 12, color: Colors.white54)),
+                                title: Text(f.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                subtitle: Text(f.variables, style: const TextStyle(fontSize: 12)),
                                 trailing: IconButton(
                                   icon: Icon(f.isBookmarked ? Icons.bookmark : Icons.bookmark_border, color: const Color(0xFFF59E0B)),
                                   onPressed: () {},
@@ -117,15 +115,15 @@ class _FormulaViewerScreenState extends State<FormulaViewerScreen> {
                                   children: [
                                     OutlinedButton.icon(
                                       onPressed: () => _copy(f.latex),
-                                      icon: const Icon(Icons.copy, size: 16, color: Color(0xFF6366F1)),
-                                      label: const Text('Copy', style: TextStyle(color: Color(0xFF6366F1), fontSize: 12)),
-                                      style: OutlinedButton.styleFrom(side: const BorderSide(color: Color(0xFF6366F1))),
+                                      icon: const Icon(Icons.copy, size: 16, color: Color(0xFF818CF8)),
+                                      label: const Text('Copy', style: TextStyle(color: Color(0xFF818CF8), fontSize: 12)),
+                                      style: OutlinedButton.styleFrom(side: const BorderSide(color: Color(0xFF818CF8))),
                                     ),
                                     const Spacer(),
                                     TextButton.icon(
                                       onPressed: () {},
-                                      icon: const Icon(Icons.insert_chart, size: 16, color: Colors.white54),
-                                      label: const Text('Practice', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                                      icon: const Icon(Icons.insert_chart, size: 16),
+                                      label: const Text('Practice', style: TextStyle(fontSize: 12)),
                                     ),
                                   ],
                                 ),
@@ -143,7 +141,6 @@ class _FormulaViewerScreenState extends State<FormulaViewerScreen> {
   }
 
   Future<void> _copy(String text) async {
-    // copy to clipboard - would use Clipboard.setData
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copied to clipboard')));
     }

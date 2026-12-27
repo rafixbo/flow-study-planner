@@ -10,31 +10,36 @@ class StatsScreen extends StatelessWidget {
     return FutureBuilder<AppData>(
       future: StorageService().loadAll(),
       builder: (context, snap) {
-        if (!snap.hasData) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+        if (!snap.hasData) {
+          return Scaffold(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            body: const Center(child: CircularProgressIndicator()),
+          );
+        }
         final data = snap.data!;
         final sessions = data.sessions;
         final totalMinutes = sessions.fold(0, (sum, s) => sum + s.durationMinutes);
         final completed = sessions.where((s) => s.isCompleted).length;
 
         return Scaffold(
-          backgroundColor: const Color(0xFF0F172A),
-          appBar: AppBar(title: const Text('Stats', style: TextStyle(fontWeight: FontWeight.w800, color: Colors.white)), backgroundColor: Colors.transparent, elevation: 0),
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          appBar: AppBar(title: const Text('Stats', style: TextStyle(fontWeight: FontWeight.w800)), backgroundColor: Colors.transparent, elevation: 0),
           body: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                _statCard('Total Study', '${(totalMinutes / 60).toStringAsFixed(1)} hrs', Icons.access_time),
+                _statCard(context, 'Total Study', '${(totalMinutes / 60).toStringAsFixed(1)} hrs', Icons.access_time, const Color(0xFF818CF8)),
                 const SizedBox(height: 12),
-                _statCard('Sessions Completed', '$completed / ${sessions.length}', Icons.check_circle, color: const Color(0xFF22C55E)),
+                _statCard(context, 'Sessions Completed', '$completed / ${sessions.length}', Icons.check_circle, const Color(0xFF22C55E)),
                 const SizedBox(height: 12),
                 Expanded(
                   child: Container(
-                    decoration: BoxDecoration(color: const Color(0xFF1E293B), borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.white12)),
+                    decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.white12)),
                     padding: const EdgeInsets.all(20),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text('Study Breakdown', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+                        const Text('Study Breakdown', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 16),
                         Expanded(
                           child: ListView.builder(
@@ -49,8 +54,8 @@ class StatsScreen extends StatelessWidget {
                                   children: [
                                     Container(width: 10, height: 10, decoration: BoxDecoration(color: Color(int.parse('0xFF${s.color}')), shape: BoxShape.circle)),
                                     const SizedBox(width: 12),
-                                    Expanded(child: Text(s.name, style: const TextStyle(color: Colors.white))),
-                                    Text('${subMinutes} min', style: const TextStyle(color: Colors.white54)),
+                                    Expanded(child: Text(s.name, style: const TextStyle(fontWeight: FontWeight.w600))),
+                                    Text('${subMinutes} min', style: const TextStyle(fontSize: 13)),
                                   ],
                                 ),
                               );
@@ -69,25 +74,26 @@ class StatsScreen extends StatelessWidget {
     );
   }
 
-  Widget _statCard(String title, String value, IconData icon, {Color? color}) {
+  Widget _statCard(BuildContext context, String title, String value, IconData icon, Color color) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: const Color(0xFF1E293B), borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.white12)),
+      decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.white12)),
       child: Row(
         children: [
           Container(
-            width: 52, height: 52,
-            decoration: BoxDecoration(color: (color ?? const Color(0xFF6366F1)).withOpacity(0.2), borderRadius: BorderRadius.circular(14)),
-            child: Icon(icon, color: color ?? const Color(0xFF6366F1)),
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(color: color.withOpacity(0.2), borderRadius: BorderRadius.circular(14)),
+            child: Icon(icon, color: color),
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontSize: 13, color: Colors.white54)),
+                Text(title, style: const TextStyle(fontSize: 13)),
                 const SizedBox(height: 4),
-                Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color ?? Colors.white)),
+                Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
               ],
             ),
           ),
@@ -96,4 +102,3 @@ class StatsScreen extends StatelessWidget {
     );
   }
 }
-

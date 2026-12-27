@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:lottie/lottie.dart';
 import 'onboarding_screen.dart';
 import 'home_screen.dart';
 import '../services/storage_service.dart';
@@ -15,14 +13,15 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fade;
+  late Animation<double> _scale;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+    _controller = AnimationController(vsync: this, duration: const Duration(seconds: 2));
     _fade = Tween<double>(begin: 0, end: 1).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
+    _scale = Tween<double>(begin: 0.8, end: 1).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
     _controller.forward();
-
     _checkFirstLaunch();
   }
 
@@ -45,43 +44,52 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: theme.scaffoldBackgroundColor,
       body: Center(
-        child: FadeTransition(
-          opacity: _fade,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 130,
-                height: 130,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [Color(0xFF6366F1), Color(0xFFA855F7)]),
-                  borderRadius: BorderRadius.circular(36),
-                  boxShadow: [
-                    BoxShadow(color: const Color(0xFF6366F1).withOpacity(0.5), blurRadius: 40, spreadRadius: 4),
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            return FadeTransition(
+              opacity: _fade,
+              child: ScaleTransition(
+                scale: _scale,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 120,
+                      height: 120,
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(colors: [Color(0xFF818CF8), Color(0xFFA855F7)]),
+                        borderRadius: BorderRadius.circular(32),
+                        boxShadow: [
+                          BoxShadow(color: const Color(0xFF818CF8).withOpacity(0.4), blurRadius: 30, spreadRadius: 2),
+                        ],
+                      ),
+                      child: const Icon(Icons.study_filled, size: 56, color: Colors.white),
+                    ),
+                    const SizedBox(height: 24),
+                    const Text(
+                      'Flow',
+                      style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, letterSpacing: -1.5),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'SSC & HSC Study Planner',
+                      style: TextStyle(fontSize: 16, color: theme.textTheme.bodyMedium?.color?.withOpacity(0.6), fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: 40),
+                    const CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation(Color(0xFF818CF8)),
+                      strokeWidth: 3,
+                    ),
                   ],
                 ),
-                child: const Icon(Icons.school, size: 64, color: Colors.white),
               ),
-              const SizedBox(height: 28),
-              const Text(
-                'Flow',
-                style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -1.5),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'SSC & HSC Study Planner',
-                style: TextStyle(fontSize: 17, color: Colors.grey[400], fontWeight: FontWeight.w500),
-              ),
-              const SizedBox(height: 42),
-              const CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation(Color(0xFF6366F1)),
-                strokeWidth: 3,
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );

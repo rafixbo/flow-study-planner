@@ -10,7 +10,7 @@ class FocusTimerScreen extends StatefulWidget {
 }
 
 class _FocusTimerScreenState extends State<FocusTimerScreen> with TickerProviderStateMixin {
-  int _seconds = 25 * 60; // 25 min default
+  int _seconds = 25 * 60;
   bool _running = false;
   late AnimationController _controller;
 
@@ -52,7 +52,7 @@ class _FocusTimerScreenState extends State<FocusTimerScreen> with TickerProvider
     final progress = 1 - (_seconds / (widget.session.durationMinutes * 60));
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           Expanded(
@@ -62,9 +62,9 @@ class _FocusTimerScreenState extends State<FocusTimerScreen> with TickerProvider
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(widget.session.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Colors.white)),
+                  Text(widget.session.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 8),
-                  Text(widget.session.subjectId, style: TextStyle(fontSize: 14, color: Colors.grey[500])),
+                  Text(widget.session.subjectId, style: const TextStyle(fontSize: 14)),
                   const SizedBox(height: 40),
                   Stack(
                     alignment: Alignment.center,
@@ -76,12 +76,12 @@ class _FocusTimerScreenState extends State<FocusTimerScreen> with TickerProvider
                           value: progress,
                           strokeWidth: 14,
                           backgroundColor: Colors.white10,
-                          valueColor: const AlwaysStoppedAnimation(Color(0xFF6366F1)),
+                          valueColor: const AlwaysStoppedAnimation(Color(0xFF818CF8)),
                         ),
                       ),
                       Text(
                         '$mins:$secs',
-                        style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -2),
+                        style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w900, letterSpacing: -2),
                       ),
                     ],
                   ),
@@ -95,7 +95,7 @@ class _FocusTimerScreenState extends State<FocusTimerScreen> with TickerProvider
                       ),
                       const SizedBox(width: 20),
                       IconButton(
-                        icon: const Icon(Icons.refresh, size: 30, color: Colors.white54),
+                        icon: const Icon(Icons.refresh, size: 30),
                         onPressed: _reset,
                       ),
                     ],
@@ -111,7 +111,7 @@ class _FocusTimerScreenState extends State<FocusTimerScreen> with TickerProvider
               height: 52,
               child: ElevatedButton(
                 onPressed: () => Navigator.pop(context),
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF6366F1), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF818CF8), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                 child: const Text('Complete Session', style: TextStyle(fontWeight: FontWeight.w700)),
               ),
             ),

@@ -36,8 +36,8 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
-      appBar: AppBar(title: const Text('Settings', style: TextStyle(fontWeight: FontWeight.w800, color: Colors.white)), backgroundColor: Colors.transparent, elevation: 0),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      appBar: AppBar(title: const Text('Settings', style: TextStyle(fontWeight: FontWeight.w800)), backgroundColor: Colors.transparent, elevation: 0),
       body: ListView(
         children: [
           const SizedBox(height: 16),
@@ -75,15 +75,15 @@ class SettingsScreen extends StatelessWidget {
   Widget _sectionTitle(String t) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-      child: Text(t, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white54, letterSpacing: 1)),
+      child: Text(t, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1)),
     );
   }
 
   Widget _listTile(IconData icon, String title, String sub, {VoidCallback? onTap}) {
     return ListTile(
-      leading: Icon(icon, color: const Color(0xFF6366F1)),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.white)),
-      subtitle: Text(sub, style: const TextStyle(fontSize: 12, color: Colors.white54)),
+      leading: Icon(icon, color: const Color(0xFF818CF8)),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+      subtitle: Text(sub, style: const TextStyle(fontSize: 12)),
       trailing: const Icon(Icons.chevron_right, color: Colors.white38),
       onTap: onTap,
     );
